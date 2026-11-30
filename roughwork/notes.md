@@ -534,6 +534,84 @@ ttest_lsam
 
 before doing ttests, you need to confirm your assumption that the data is actually a normal distribution with a histogram. 
 
+## class 10 
+
+### video 1: anova 
+
+used to variable analysis 
+
+import numpy, matplotlib, scipy.stats for the math, pandas for dataframes (fed in scipystats), itertools for combinations 
+
+**anova** is better at ttests in situations where you have more than 2 samples. 
+
+- generate 3 samples --> assume one or different normal distributions 
+- do a histogram of the samples to verify normal distribution (if you sre not sure). apha param helps with transparency and supraimposition. it might be useful to set bins and use the same across samples 
+
+BEFORE WITH T TESTS 
+-run test before 2 samples, get statistic and p value 
+- then you can compre sample a and c, and b and c 
+--> several tests 
+--> if you have 3 samples or 2+, the number of tests you need to do increases consistently.
+
+
+**n Samples**
+
+for 4 samples, we can do 6 t tests 
+
+--> you can use math.comb to compute the combinations == the number of t tests you need to perform. the more samples, the more tests 
+
+**type I errors**: False positive  
+set alpha: max p value 
+the functions runs the test on the samples with the same paramteters 
+return true if the null hypothesis could be confirmed. 
+??
+
+if the alpha is 0.05 (1/20) you will get some cases where the null hyothesis is rejected, even when that is true. 
+Sometimes the null hypothesis is not true, but you still get some trues. 
+changing the alpha decides what is worse, a false positive or a false negative? based on that, you will end up misclassifying some values. 
+--> what is the experiment doing? how is it useful? 
+for example medicine uses lower alphas 
+
+- simluate 3 t tests on the 3 valuables. 
+- with alpha levels of 0.05, the rejections are 1100
+--> those 3 t tests are not fully independent of each other. maybe only some samples are whacked, not all of them. 
+
+**7 simultaneous tests** 
+- create arrays with 2d np array 
+- create combinations with math.comb 
+- calculate rejections for 100000 times 
+--> 4358 / 10000 have rejections (mistake) --> it is very commonn that when doing an experiment to collect as much data as possible and retrofit the statistical. 
+--> super common to do t tests and get palse positives. this is because the alpha is 0.05. 
+
+--> before you get the data, you decide what your calculations will be. You collect the data, and then prove the null hypothesis. 
+
+**video 3**: ANOVA
+
+aetrd statistics. paper on anova in SBSS, not python. 
+All the explanation is good 
+
+- run a test across exmployees for a training, consider 3 groups of exmployees with different skills. 
+10 people, number is time taken to do a test 
+- hypothesis is that the 3 means are equal 
+
+- samples are independent. Ask pandas to descrive the arrays. 
+
+- calculate statistics and p value across the 3 samples. 
+- the null hypothesis is not rejected (p value 0.25%)
+
+only one statistical test is run across all samples and only 1 p value is calculated. 
+when rejected the hypothesis, you don't know how many samples are very different, or if all. all you might know is that 1 sample is very different. 
+
+- you can do a tukey test stats.hukey.hsd. 
+It gives all different statistics and p-values across combinations. 
+--> some sample are different, but 1 and 2 are not different (p value is 0.9)
+--> no difference in intermediate / advanced, significant different for intermediate and the others 
+
+--> there are 2 ways to present the data. 
+3 colums (3 variables) for level + time value in the cells --> how pandas represents it 
+--> statistical correct representation: level + time 
+
+
 
 
 
