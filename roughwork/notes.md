@@ -455,6 +455,85 @@ regression with polyfit or machine learning.
 
 
 
+## class 9 
+
+### video 1: t-tests
+
+import numpy, scipy.statas, matplotlib, seaborne
+
+why a t-test? 
+
+create arrays 
+and plot 2 normal distributions. 
+calculate them in the plotting functions with stats.norm.pdf
+
+norm.pdf params: array of values, ccenter, standard deviation
+
+3 types of t-tests: 
+
+- independednt samples: 2 groups are or not distinct, you wanna detect similarities. Example: dog and cat heart rate
+- paired t-test: values before and after introducing a variable. example: people blood pressure with or without medications. Each value in group 1 is paired with group 3 
+- 1 sample t test to test one assumption 
+
+all the values you are drawing from is the the population. Population: the distribution of values, i.e. the curve.  
+
+## video 2: t-test plots 
+
+every nrmal dist has 2 params: mu (mean), standard deviation (spread, variance) 
+
+often with t tests we assume sd is equal but it's not always true. 
+
+generate 2 random normal samples. 
+
+the histogram highlights the 2 distrubution + the overlap between the two arrays. 
+be careful with the bins, that can affet representation. 
+
+seaborn offers stripplot, taking sample A and B and shoeing the distribution across the y axis 
+
+the parameter gitter puts the dots horizontally so they don't overlap too much 
+
+same as a boxplot. boxplot is more informative because it highlights median, 1 and 3 quartile (25th and 75 percentile) + whiskers (?) are pulled to 1.5 times th size of the box, then they are limited to the furthest data point between that and the box. the rest of values are outliers. 
+
+all these are visual evidence of the differences between the groups. 
+
+### video 3: t tests (independent sample)
+
+in general for tests you need sets of same size 
+
+the software can't know which data you have, it does not know if groups are dependent or independent. There are a lot of tecniques, you need to chose the right one. 
+
+stats.ttest_ind() 
+
+equal_var = True --> samples are qual (variance) ?? 
+man_policy if values are missing from either array 
+alternative = 'teo-sided' --> if you are asking wether the arrays are different ? 
+
+result is 3 values: 
+- statistic, the actual calculation 
+- p values, the most interesting 
+- df --> the amount of freedom involved in the calcultions, how many of the values were used? 
+
+*p-value* 
+null hypothesis is that values are equal --> same mean 
+how likely is it that the statistics value occurs, based on the null hypothesis 
+--> the chances that the populations are the same and have the same mean 
+alternative hypothesis: the populations are not equal 
+
+p-value is evidence that it's unlikely that the populations are the same 
+
+**One sample t-test** 
+
+you have only group a, you plot, you calculate with the mean you think it has 
+you get the chance of the sample having that mean 
+
+**paired sample** 
+
+you set the normal distribution of group a, create group b from group a 
+ttest_rel 
+ttest_lsam 
+
+before doing ttests, you need to confirm your assumption that the data is actually a normal distribution with a histogram. 
+
 
 
 
