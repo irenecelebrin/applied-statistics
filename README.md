@@ -19,7 +19,6 @@ The project lists these packages in [requirements.txt](requirements.txt).
 | Matplotlib | Histograms, scatter plots and Q-Q plots |
 | seaborn | Strip plots and box plots |
 | scikit-learn | Access to the Iris dataset |
-| Jinja2 | Formatting pandas results tables for display |
 
 ### 1.2 Running the notebook
 
@@ -77,8 +76,8 @@ Pearson’s correlation coefficient measures the strength and direction of the l
 
 ### 2.3 Comparing species using t-tests
 
-Strip plots show individual petal measurements for each species. Welch’s independent-samples t-tests compare mean petal length and mean petal width separately for each pair of species.
+Strip plots show individual petal measurements for each species. Shapiro–Wilk and Levene’s tests assess normality and variance equality. Welch’s independent-samples t-tests compare petal length and width for each pair of species, giving six comparisons. Bonferroni-adjusted results remain significant for all six comparisons.
 
 ### 2.4 Comparing species using ANOVA
 
-Box plots and tests for normality and equal variances help assess the assumptions of one-way ANOVA. The notebook compares standard and Welch’s ANOVA to investigate whether the three species have different means for either measurement.
+Box plots and the assumption checks from the previous section support the ANOVA analysis. Standard and Welch’s one-way ANOVA are run separately for petal length and width; because Levene’s tests indicate unequal variances, the notebook gives greater weight to Welch’s results. Both methods find significant differences in means for both measurements. 
